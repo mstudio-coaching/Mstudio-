@@ -1,6 +1,7 @@
 // M Studio · fonction « push » : envoie les notifications sur le téléphone des élèves.
 // À coller dans Supabase › Edge Functions › nouvelle fonction nommée « push ».
 // Secrets à créer (Edge Functions › Secrets) : VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, CRON_SECRET.
+// Réglage : désactiver « Verify JWT » (la fonction vérifie elle-même qui l'appelle, et l'agenda iPhone ne peut pas envoyer de jeton).
 
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -159,9 +160,65 @@ async function daily() {
   return n;
 }
 
+
+// ---------- agenda pour le Calendrier de l'iPhone (abonnement webcal) ----------
+type Item = { id: string; data: Record<string, unknown> };
+function icsEsc(s: unknown) { return String(s ?? "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+function fold(l: string) { const out: string[] = []; let cur = ""; for (const ch of l) { if (new TextEncoder().encode(cur + ch).length > 74) { out.push(cur); cur = " " + ch; } else cur += ch; } out.push(cur); return out.join("\r\n"); }
+function addMin(date: string, hm: string, min: number) {
+  const [y, mo, d] = date.split("-").map(Number), [h, mi] = hm.split(":").map(Number);
+  const t = new Date(Date.UTC(y, mo - 1, d, h, mi + min));
+  const p = (n: number) => String(n).padStart(2, "0");
+  return t.getUTCFullYear() + p(t.getUTCMonth() + 1) + p(t.getUTCDate()) + "T" + p(t.getUTCHours()) + p(t.getUTCMinutes()) + "00";
+}
+function nextDay(date: string) { const [y, m, d] = date.split("-").map(Number); const t = new Date(Date.UTC(y, m - 1, d + 1)); return t.toISOString().slice(0, 10).replace(/-/g, ""); }
+const ICO: Record<string, string> = { presentiel: "🏋️", distanciel: "💻", stage: "🎓", prog: "📝", rendu: "📚" };
+const LAB: Record<string, string> = { presentiel: "Coaching", distanciel: "Coaching à distance", stage: "Stage", prog: "Programme à rendre", rendu: "Rendu formation" };
+export function buildIcs(evts: Item[], contacts: Item[], calName: string, now = new Date()) {
+  const name = (id: unknown) => String((contacts.find((c) => c.id === id)?.data?.nom) ?? "");
+  const stamp = now.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const min = new Date(now.getTime() - 90 * 864e5).toISOString().slice(0, 10), max = new Date(now.getTime() + 400 * 864e5).toISOString().slice(0, 10);
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//M Studio//Agenda//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + icsEsc(calName), "X-WR-TIMEZONE:Europe/Paris", "REFRESH-INTERVAL;VALUE=DURATION:PT30M", "X-PUBLISHED-TTL:PT30M",
+    "BEGIN:VTIMEZONE", "TZID:Europe/Paris", "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT", "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD", "END:VTIMEZONE"];
+  for (const e of evts) {
+    const d = e.data || {}, date = String(d.date || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < min || date > max) continue;
+    const type = String(d.type || ""), who = d.cid ? name(d.cid) : "";
+    let title = String(d.titre || "") || (who ? LAB[type] + " · " + who : LAB[type] || "Rendez-vous");
+    if (type === "stage" && d.duree && !d.heure) title += " · " + d.duree + " h";
+    const desc = [who && !String(d.titre || "").includes(who) ? "Élève : " + who : "", d.notes ? String(d.notes) : "", d.fait ? "✓ Fait" : ""].filter(Boolean).join("\n");
+    L.push("BEGIN:VEVENT", "UID:" + e.id + "@mstudio", "DTSTAMP:" + stamp);
+    const hm = String(d.heure || "");
+    if (/^\d{1,2}:\d{2}$/.test(hm) && type !== "prog" && type !== "rendu") {
+      const dur = Math.round((Number(d.duree) || 1) * 60);
+      L.push("DTSTART;TZID=Europe/Paris:" + addMin(date, hm, 0), "DTEND;TZID=Europe/Paris:" + addMin(date, hm, dur));
+    } else L.push("DTSTART;VALUE=DATE:" + date.replace(/-/g, ""), "DTEND;VALUE=DATE:" + nextDay(date));
+    L.push(fold("SUMMARY:" + icsEsc((ICO[type] ? ICO[type] + " " : "") + title + (d.annul ? " (annulé)" : ""))));
+    if (desc) L.push(fold("DESCRIPTION:" + icsEsc(desc)));
+    if (d.lieu) L.push(fold("LOCATION:" + icsEsc(d.lieu)));
+    if (d.annul) L.push("STATUS:CANCELLED");
+    L.push("END:VEVENT");
+  }
+  L.push("END:VCALENDAR");
+  return L.join("\r\n") + "\r\n";
+}
+async function calendar(token: string) {
+  const sets = await rest("coach_items?select=data&kind=eq.settings") as Item[];
+  if (!token || token.length < 16 || !sets.some((s) => s.data && s.data.calToken === token)) return new Response("Lien d'agenda invalide", { status: 403 });
+  const evts = await rest("coach_items?select=id,data&kind=eq.evt") as Item[];
+  const cts = await rest("coach_items?select=id,data&kind=eq.contact") as Item[];
+  const br = (await rest("coach_items?select=data&kind=eq.brand") as Item[])[0];
+  return new Response(buildIcs(evts, cts, String(br?.data?.nom || "M Studio")), { headers: { "Content-Type": "text/calendar; charset=utf-8", "Cache-Control": "no-cache" } });
+}
+
 // ---------- point d'entrée ----------
 if (typeof Deno !== "undefined" && (Deno as unknown as { serve?: unknown }).serve) Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method === "GET") {
+    const cal = new URL(req.url).searchParams.get("cal");
+    if (cal) { try { return await calendar(cal); } catch (e) { return new Response("Erreur : " + e, { status: 500 }); } }
+    return new Response("M Studio push OK");
+  }
   const json = (o: unknown, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json" } });
   try {
     if (!VPUB || !VPRIV) return json({ error: "Clés VAPID manquantes dans les secrets" }, 500);
