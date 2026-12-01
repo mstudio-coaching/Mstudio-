@@ -4,8 +4,11 @@
 // Réglage : désactiver « Verify JWT » (la fonction vérifie elle-même qui l'appelle, et l'agenda iPhone ne peut pas envoyer de jeton).
 
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
-const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-const ANON = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+function firstKey(name: string): string {
+  try { const o = JSON.parse(Deno.env.get(name) ?? "{}"); return String(o.default ?? Object.values(o)[0] ?? ""); } catch { return ""; }
+}
+const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || firstKey("SUPABASE_SECRET_KEYS");
+const ANON = Deno.env.get("SUPABASE_ANON_KEY") || firstKey("SUPABASE_PUBLISHABLE_KEYS");
 const VPUB = Deno.env.get("VAPID_PUBLIC_KEY") ?? "";
 const VPRIV = Deno.env.get("VAPID_PRIVATE_KEY") ?? "";
 const SUBJ = Deno.env.get("VAPID_SUBJECT") ?? "mailto:contact@mstudio.fr";
@@ -119,7 +122,7 @@ async function sendOne(s: Sub, msg: Record<string, unknown>): Promise<number> {
 async function rest(path: string, init: RequestInit = {}) {
   const r = await fetch(SB_URL + "/rest/v1/" + path, {
     ...init,
-    headers: { apikey: SRK, Authorization: "Bearer " + SRK, "Content-Type": "application/json", ...(init.headers || {}) },
+    headers: { apikey: SRK, ...(SRK.startsWith("eyJ") ? { Authorization: "Bearer " + SRK } : {}), "Content-Type": "application/json", ...(init.headers || {}) },
   });
   if (init.method === "DELETE") return null;
   return r.ok ? r.json() : [];
