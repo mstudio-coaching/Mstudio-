@@ -155,9 +155,9 @@ async function daily() {
     const days = Math.floor((Date.now() - ref) / 864e5);
     const prenom = (c.nom || "").split(" ")[0];
     let msg: Record<string, unknown> | null = null;
-    if (days === 2) msg = { title: "Ta séance t'attend 💪", body: (prenom ? prenom + ", ta" : "Ta") + " prochaine séance est prête dans l'appli.", url: "./?go=seances", tag: "rappel" };
-    else if (days === 5) msg = { title: "On s'y remet ? 🔥", body: "Ça fait 5 jours : une séance courte suffit pour garder le rythme.", url: "./?go=seances", tag: "rappel" };
-    else if (days === 10) msg = { title: "Ta coach pense à toi 💛", body: "10 jours sans séance : dis-lui si tu as besoin d'adapter ton programme.", url: "./?go=messages", tag: "rappel" };
+    if (days === 2) msg = { title: "Ta séance t'attend", body: (prenom ? prenom + ", ta" : "Ta") + " prochaine séance est prête. On s'y met aujourd'hui ?", url: "./?go=seances", tag: "rappel" };
+    else if (days === 5) msg = { title: "On garde le rythme ?", body: "5 jours sans séance : une version express de 20 minutes suffit pour reprendre le fil.", url: "./?go=seances", tag: "rappel" };
+    else if (days === 10) msg = { title: "Ta coach pense à toi", body: "Ça fait 10 jours. Dis-moi ce qui bloque, on adapte ton programme ensemble.", url: "./?go=messages", tag: "rappel" };
     if (msg) n += await pushTo([c.id], msg, (s) => (s.prefs as { rappels?: boolean } | undefined)?.rappels !== false);
   }
   return n;
