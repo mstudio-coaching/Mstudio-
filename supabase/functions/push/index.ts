@@ -146,6 +146,12 @@ async function daily() {
   const done = await rest("seances_faites?select=client_id,done_at&done_at=gte." + since + "&order=done_at.desc") as { client_id: string; done_at: string }[];
   const last: Record<string, number> = {};
   for (const d of done) if (!last[d.client_id]) last[d.client_id] = new Date(d.done_at).getTime();
+  // jours d'entraînement choisis par l'élève (ligne spéciale 2000-01-01 de « habitudes », data.jours : 0 = lundi … 6 = dimanche)
+  const plans = await rest("habitudes?select=client_id,data&date=eq.2000-01-01") as { client_id: string; data: { jours?: number[] } }[];
+  const paris = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", weekday: "short" }).formatToParts(new Date());
+  const pv = (t: string) => paris.find((x) => x.type === t)?.value ?? "";
+  const todayParis = pv("year") + "-" + pv("month") + "-" + pv("day");
+  const wd = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(pv("weekday"));
   let n = 0;
   for (const c of clients) {
     const p = progs.find((x) => x.client_id === c.id);
@@ -158,6 +164,9 @@ async function daily() {
     if (days === 2) msg = { title: "Ta séance t'attend", body: (prenom ? prenom + ", ta" : "Ta") + " prochaine séance est prête. On s'y met aujourd'hui ?", url: "./?go=seances", tag: "rappel" };
     else if (days === 5) msg = { title: "On garde le rythme ?", body: "5 jours sans séance : une version express de 20 minutes suffit pour reprendre le fil.", url: "./?go=seances", tag: "rappel" };
     else if (days === 10) msg = { title: "Ta coach pense à toi", body: "Ça fait 10 jours. Dis-moi ce qui bloque, on adapte ton programme ensemble.", url: "./?go=messages", tag: "rappel" };
+    const jours = plans.find((x) => x.client_id === c.id)?.data?.jours ?? [];
+    const doneToday = last[c.id] ? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date(last[c.id])) === todayParis : false;
+    if (jours.includes(wd) && !doneToday) msg = { title: "C'est jour de séance 💪", body: (prenom ? prenom + ", ta" : "Ta") + " séance du jour t'attend. Lance-la quand tu veux, même en version express.", url: "./?go=seances", tag: "rappel" };
     if (msg) n += await pushTo([c.id], msg, (s) => (s.prefs as { rappels?: boolean } | undefined)?.rappels !== false);
   }
   return n;
