@@ -8,7 +8,14 @@
 <meta property="og:title" content="M'Studio Coaching · Coach sportive dans la région nantaise">
 <meta property="og:description" content="Un programme construit pour toi, en présentiel ou à distance, et un suivi au quotidien. Bilan de départ offert.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mstudio-coaching.github.io/Mstudio-/site/">
+<meta property="og:image" content="https://mstudio-coaching.github.io/Mstudio-/site/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mstudio-coaching.github.io/Mstudio-/site/">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#F6EFEA">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","additionalType":"https://schema.org/SportsActivityLocation","name":"M'Studio Coaching","description":"Coaching sportif personnalisé dans la région nantaise : présentiel, duo ou à distance. Bilan de départ offert.","url":"https://mstudio-coaching.github.io/Mstudio-/site/","image":"https://mstudio-coaching.github.io/Mstudio-/site/og.png","priceRange":"45 € - 315 €","areaServed":["Nantes","Orvault","Saint-Herblain","Sautron","La Chapelle-sur-Erdre","Carquefou","Rezé","Vertou","Bouguenais"],"sameAs":["https://www.instagram.com/mstudio_coaching/"],"founder":{"@type":"Person","name":"Maëva Saboy","jobTitle":"Coach sportive"},"makesOffer":[{"@type":"Offer","name":"Bilan de départ","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Séance d'une heure","price":"45","priceCurrency":"EUR"},{"@type":"Offer","name":"Carte 5 séances","price":"200","priceCurrency":"EUR"},{"@type":"Offer","name":"Séance duo","price":"70","priceCurrency":"EUR"},{"@type":"Offer","name":"Carte 5 séances duo","price":"315","priceCurrency":"EUR"},{"@type":"Offer","name":"Suivi à distance","price":"60","priceCurrency":"EUR"}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232B221E'/%3E%3Ctext x='29' y='44' font-family='Georgia,serif' font-size='34' fill='%23F6EFEA' text-anchor='middle'%3EM%3C/text%3E%3Ctext x='49' y='30' font-family='Georgia,serif' font-size='22' fill='%23D7B3A7'%3E'%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,6 +172,80 @@ footer details{border:0;max-width:560px;font-size:14px}
 footer summary{font:600 14px var(--sans);color:var(--espresso);padding:0 24px 0 0}
 footer summary::after{width:10px;height:10px;margin-top:-5px;right:0;background-size:10px 1.5px,1.5px 10px}
 footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
+
+/* pour qui */
+.forwho ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(24px,5vw,72px)}
+.forwho li{padding:24px 0;border-top:1px solid var(--line)}
+.forwho li b{display:block;font:400 24px/1.25 var(--serif);color:var(--espresso);margin-bottom:6px}
+.forwho li span{color:var(--ink)}
+@media (max-width:760px){.forwho ul{grid-template-columns:1fr}}
+/* semaine type */
+.week{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,32px)}
+.day{border:1.5px solid var(--espresso);border-radius:22px;padding:24px}
+.day h3{font-size:22px;margin-bottom:2px}
+.day .focus{font-size:14px;color:var(--mute);margin-bottom:14px}
+.day ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.day li{display:flex;justify-content:space-between;gap:12px;font-size:15px;border-bottom:1px dotted rgba(58,48,43,.25);padding-bottom:8px}
+.day li em{font-style:normal;color:var(--taupe);font-weight:600;white-space:nowrap}
+.week-note{margin-top:20px;font-size:15px;color:var(--mute)}
+@media (max-width:860px){.week{grid-template-columns:1fr}}
+/* quiz */
+.quiz{background:var(--sable)}
+.qz{margin-top:36px;max-width:780px}
+.qz fieldset{margin-bottom:26px}
+.qz legend{font:400 22px/1.3 var(--serif);color:var(--espresso);margin-bottom:12px;padding:0}
+.qz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.qz label{position:relative;cursor:pointer}
+.qz input{position:absolute;opacity:0;pointer-events:none}
+.qz span{display:inline-block;border:1.5px solid var(--espresso);border-radius:999px;padding:11px 18px;font:500 15px/1 var(--sans);color:var(--espresso);transition:background .15s,color .15s}
+.qz input:checked+span{background:var(--espresso);color:var(--lin)}
+.qz input:focus-visible+span{outline:2px solid var(--taupe);outline-offset:2px}
+.qres{display:none;background:var(--lin);border-radius:24px;padding:28px;margin-top:8px}
+.qres.on{display:block}
+.qres .k{font-size:14px;color:var(--mute);margin-bottom:6px}
+.qres h3{font-size:30px;font-weight:300;margin-bottom:8px}
+.qres .pr{font:400 22px var(--serif);color:var(--taupe);margin-bottom:14px}
+/* tarifs : choisir */
+.row .pick{margin-left:14px;border:0;background:none;color:var(--taupe);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap;padding:4px 0}
+.row .pick:hover{color:var(--espresso)}
+@media (max-width:600px){.row{flex-wrap:wrap}.row .dots{display:none}.row>div{flex:1 1 100%}.row .p{margin-top:6px}.row .pick{margin-left:auto;margin-top:6px}}
+/* carte cadeau */
+.gift{margin-top:56px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;border:1.5px solid var(--espresso);border-radius:26px;padding:clamp(22px,4vw,36px);max-width:860px}
+.gcard{width:180px;aspect-ratio:1.6;border-radius:14px;background:var(--espresso);color:var(--lin);padding:16px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-4deg);box-shadow:0 18px 30px -18px rgba(43,34,30,.6)}
+.gcard b{font:400 24px/1 var(--serif)}.gcard b i{font-style:normal;color:var(--nude)}
+.gcard small{font-size:11px;letter-spacing:.06em;color:var(--nude)}
+.gift h3{font-size:28px;font-weight:300;margin-bottom:8px}
+@media (max-width:640px){.gift{grid-template-columns:1fr}.gcard{margin:0 auto 8px}}
+/* séance découverte */
+.try{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,80px);align-items:start}
+.moves{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:m}
+.moves li{counter-increment:m;display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.moves li::before{content:counter(m);font:300 28px/1 var(--serif);color:var(--taupe)}
+.moves b{font-weight:600;color:var(--espresso)}
+.moves small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.moves em{font-style:normal;font-weight:700;color:var(--espresso);white-space:nowrap}
+.timer{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.timer .t{font:300 44px/1 var(--serif);color:var(--espresso);min-width:90px;font-variant-numeric:tabular-nums}
+.safe{margin-top:18px;font-size:14px;color:var(--mute)}
+@media (max-width:860px){.try{grid-template-columns:1fr}}
+/* zone */
+.zone .towns{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 10px;max-width:760px}
+.zone .towns span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;background:#fff8}
+/* instagram */
+.insta{background:var(--nude);padding:clamp(48px,7vw,80px) 0}
+.insta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.insta h2{font-size:clamp(28px,4vw,42px)}
+.insta p{margin:10px 0 0;color:var(--espresso)}
+/* barre mobile */
+.mbar{display:none}
+@media (max-width:760px){
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;transform:translateY(160%);transition:transform .25s}
+  .mbar.on{transform:none}
+  .mbar a{flex:1;justify-content:center;box-shadow:0 12px 28px -10px rgba(43,34,30,.55)}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+.gift-ok{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--lin)}
+.gift-ok input{margin-top:3px;accent-color:var(--nude);width:18px;height:18px;flex:none}
 </style>
 </head>
 <body>
@@ -191,6 +272,18 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
       <a class="btn btn-line" href="#tarifs">Voir les tarifs</a>
     </div>
     <p class="note">Sans engagement, sans abonnement.</p>
+  </div>
+</section>
+
+<section class="forwho" aria-labelledby="who-t">
+  <div class="wrap">
+    <h2 id="who-t">Pour qui ?</h2>
+    <ul>
+      <li><b>Tu reprends le sport</b><span>Après une longue pause ou une période chargée : on repart en douceur, sans te faire mal.</span></li>
+      <li><b>Tu veux te muscler</b><span>Prendre de la force, apprendre les bons gestes et être à l'aise avec les charges.</span></li>
+      <li><b>Tu veux perdre du poids durablement</b><span>Un entraînement régulier et des repères simples au quotidien, sans régime extrême.</span></li>
+      <li><b>Tu prépares un objectif</b><span>Une course, l'hyrox, un événement : un plan précis, semaine après semaine.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -254,6 +347,19 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
   </div>
 </section>
 
+<section aria-labelledby="week-t">
+  <div class="wrap">
+    <h2 id="week-t">À quoi ressemble une semaine</h2>
+    <p style="margin-top:16px">Un exemple de programme de renforcement sur 3 séances. Le tien sera construit selon ton niveau, ton matériel et ton objectif.</p>
+    <div class="week">
+      <div class="day"><h3>Lundi</h3><p class="focus">Bas du corps</p><ol><li>Squat<em>4 × 8</em></li><li>Fentes bulgares<em>3 × 10</em></li><li>Hip thrust<em>4 × 10</em></li><li>Gainage<em>3 × 40 s</em></li></ol></div>
+      <div class="day"><h3>Mercredi</h3><p class="focus">Haut du corps</p><ol><li>Développé haltères<em>4 × 10</em></li><li>Rowing<em>4 × 10</em></li><li>Élévations latérales<em>3 × 15</em></li><li>Pompes<em>3 × max</em></li></ol></div>
+      <div class="day"><h3>Samedi</h3><p class="focus">Corps entier et cardio</p><ol><li>Soulevé de terre roumain<em>4 × 8</em></li><li>Kettlebell swing<em>4 × 15</em></li><li>Burpees<em>4 × 10</em></li><li>Mobilité<em>10 min</em></li></ol></div>
+    </div>
+    <p class="week-note">Chaque séance indique aussi les charges, le tempo et les temps de repos, et évolue au fil des semaines.</p>
+  </div>
+</section>
+
 <section aria-labelledby="app-t">
   <div class="wrap app">
     <div>
@@ -278,18 +384,59 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
   </div>
 </section>
 
+<section class="quiz" aria-labelledby="quiz-t">
+  <div class="wrap">
+    <h2 id="quiz-t">Quelle formule pour toi ?</h2>
+    <form class="qz" id="qz" onsubmit="return false">
+      <fieldset><legend>Comment veux-tu t'entraîner ?</legend><div class="opts">
+        <label><input type="radio" name="q1" value="pres"><span>Avec toi, en vrai</span></label>
+        <label><input type="radio" name="q1" value="duo"><span>À deux, avec quelqu'un</span></label>
+        <label><input type="radio" name="q1" value="dist"><span>Seul·e, avec un programme</span></label>
+      </div></fieldset>
+      <fieldset><legend>Combien de séances par semaine ?</legend><div class="opts">
+        <label><input type="radio" name="q2" value="1"><span>Une</span></label>
+        <label><input type="radio" name="q2" value="2"><span>Deux ou plus</span></label>
+        <label><input type="radio" name="q2" value="0"><span>Je ne sais pas encore</span></label>
+      </div></fieldset>
+      <div class="qres" id="qres" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
 <section class="tarifs" id="tarifs" aria-labelledby="tarifs-t">
   <div class="wrap">
     <h2 id="tarifs-t">Tarifs</h2>
     <div class="carte">
       <div class="row free"><div><span class="n">Bilan de départ</span><span class="d">Entretien, tests et objectifs, pour démarrer sur de bonnes bases</span></div><span class="dots"></span><span class="p">Offert</span></div>
-      <div class="row"><div><span class="n">Séance d'une heure</span><span class="d">En présentiel, chez toi ou en extérieur</span></div><span class="dots"></span><span class="p">45 €</span></div>
-      <div class="row"><div><span class="n">Carte 5 séances</span><span class="d">Soit 40 € la séance, à utiliser à ton rythme</span></div><span class="dots"></span><span class="p">200 €</span></div>
-      <div class="row"><div><span class="n">Séance duo</span><span class="d">À deux, soit 35 € par personne</span></div><span class="dots"></span><span class="p">70 €</span></div>
-      <div class="row"><div><span class="n">Carte 5 séances duo</span><span class="d">Soit 63 € la séance à deux au lieu de 70 €</span></div><span class="dots"></span><span class="p">315 €</span></div>
-      <div class="row"><div><span class="n">Suivi à distance</span><span class="d">Programme sur mesure, ajustements chaque semaine, messages illimités</span></div><span class="dots"></span><span class="p">60 €<small>/mois</small></span></div>
+      <div class="row"><div><span class="n">Séance d'une heure</span><span class="d">En présentiel, chez toi ou en extérieur</span></div><span class="dots"></span><span class="p">45 €</span><button class="pick" data-pick="Séance d'une heure">Choisir</button></div>
+      <div class="row"><div><span class="n">Carte 5 séances</span><span class="d">Soit 40 € la séance, à utiliser à ton rythme</span></div><span class="dots"></span><span class="p">200 €</span><button class="pick" data-pick="Carte 5 séances">Choisir</button></div>
+      <div class="row"><div><span class="n">Séance duo</span><span class="d">À deux, soit 35 € par personne</span></div><span class="dots"></span><span class="p">70 €</span><button class="pick" data-pick="Séance duo">Choisir</button></div>
+      <div class="row"><div><span class="n">Carte 5 séances duo</span><span class="d">Soit 63 € la séance à deux au lieu de 70 €</span></div><span class="dots"></span><span class="p">315 €</span><button class="pick" data-pick="Carte 5 séances duo">Choisir</button></div>
+      <div class="row"><div><span class="n">Suivi à distance</span><span class="d">Programme sur mesure, ajustements chaque semaine, messages illimités</span></div><span class="dots"></span><span class="p">60 €<small>/mois</small></span><button class="pick" data-pick="Suivi à distance">Choisir</button></div>
     </div>
     <p class="fine">Pas d'abonnement ni de prélèvement automatique : tu règles directement avec moi, par virement, espèces ou Lydia.</p>
+    <div class="gift">
+      <div class="gcard" aria-hidden="true"><small>Carte cadeau</small><b>M<i>'</i>Studio</b><small>Coaching</small></div>
+      <div><h3>Offrir du coaching</h3><p>Une séance, une carte 5 séances ou une séance duo à offrir : pour un anniversaire, une fête ou juste pour faire plaisir. Je t'envoie une jolie carte à imprimer ou à transférer.</p><button class="btn btn-dark" data-gift="1">Commander une carte cadeau</button></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="try-t">
+  <div class="wrap try">
+    <div>
+      <h2 id="try-t">Une séance à faire chez toi, tout de suite</h2>
+      <p style="margin-top:18px">Pour te donner un avant-goût : 20 minutes, sans matériel. Fais 3 tours, avec 45 secondes de repos entre chaque exercice.</p>
+      <div class="timer"><span class="t" id="tt">0:45</span><button class="btn btn-line" id="tgo">Lancer le repos</button></div>
+      <p class="safe">Échauffe-toi 5 minutes avant (marche rapide, cercles de bras, squats lents). Arrête-toi en cas de douleur.</p>
+    </div>
+    <ol class="moves">
+      <li><span><b>Squat</b><small>Pieds largeur d'épaules, pousse dans les talons</small></span><em>12</em></li>
+      <li><span><b>Pompes inclinées</b><small>Mains sur une table ou un canapé, corps gainé</small></span><em>8 à 10</em></li>
+      <li><span><b>Fentes arrière</b><small>Genou arrière qui frôle le sol, buste droit</small></span><em>10 par jambe</em></li>
+      <li><span><b>Pont fessier</b><small>Serre les fessiers en haut, une seconde</small></span><em>15</em></li>
+      <li><span><b>Gainage sur les avant-bras</b><small>Ventre rentré, respire calmement</small></span><em>30 s</em></li>
+    </ol>
   </div>
 </section>
 
@@ -319,6 +466,7 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
         </div></fieldset>
         <div class="f" id="duoF" hidden><label for="duo">Avec qui ?</label><input id="duo" name="duo" placeholder="Prénom de ton ou ta partenaire"></div>
         <div class="f"><label for="msg">Un mot sur toi (facultatif)</label><textarea id="msg" name="msg" placeholder="Tes disponibilités, une douleur à signaler, ce qui te motive…"></textarea></div>
+        <label class="gift-ok"><input type="checkbox" id="gift" name="gift"><span>C'est pour offrir une carte cadeau</span></label>
         <label class="ok"><input type="checkbox" id="rgpd" required><span>J'accepte que mes informations servent uniquement à me recontacter pour ce bilan.</span></label>
         <button class="btn" type="submit" id="go">Envoyer ma demande</button>
         <div class="msg" id="out" role="status" aria-live="polite"></div>
@@ -345,7 +493,22 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
     </div>
   </div>
 </section>
+<section class="zone" aria-labelledby="zone-t">
+  <div class="wrap">
+    <h2 id="zone-t">Où je me déplace</h2>
+    <p style="margin-top:16px">Séances chez toi ou en extérieur à Nantes et dans l'agglomération. Tu habites ailleurs ? Écris-moi, et le suivi à distance fonctionne partout.</p>
+    <div class="towns"><span>Nantes</span><span>Orvault</span><span>Saint-Herblain</span><span>Sautron</span><span>La Chapelle-sur-Erdre</span><span>Carquefou</span><span>Rezé</span><span>Vertou</span><span>Bouguenais</span></div>
+  </div>
+</section>
+
+<section class="insta" aria-labelledby="ig-t">
+  <div class="wrap">
+    <div><h2 id="ig-t">Des conseils chaque jour sur Instagram</h2><p>Exercices, nutrition, coulisses des séances.</p></div>
+    <a class="btn btn-dark" href="https://www.instagram.com/mstudio_coaching/" target="_blank" rel="noopener">Suivre @mstudio_coaching</a>
+  </div>
+</section>
 </main>
+<div class="mbar" id="mbar"><a class="btn btn-dark" href="#bilan">Réserver mon bilan offert</a></div>
 
 <footer>
   <div class="wrap">
@@ -373,6 +536,28 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
   var top=document.getElementById("top");
   addEventListener("scroll",function(){top.classList.toggle("sc",scrollY>8)},{passive:true});
 
+
+  /* formule choisie -> formulaire */
+  var FMT={"Séance d'une heure":"Présentiel","Carte 5 séances":"Présentiel","Séance duo":"En duo","Carte 5 séances duo":"En duo","Suivi à distance":"À distance"};
+  function toForm(off,isGift){window.__pick=off||"";if(off&&FMT[off]){var r=f0.querySelector('input[name="fmt"][value="'+FMT[off]+'"]');if(r){r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}))}}
+    document.getElementById("gift").checked=!!isGift;var m=document.getElementById("msg");if(off&&!m.value)m.value=(isGift?"Je voudrais offrir : ":"Je suis intéressé·e par : ")+off+". ";
+    document.getElementById("bilan").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});setTimeout(function(){document.getElementById("nom").focus({preventScroll:true})},500)}
+  document.addEventListener("click",function(e){var t=e.target.closest("[data-pick]");if(t){toForm(t.dataset.pick,false);return}if(e.target.closest("[data-gift]")){toForm("",true);var m=document.getElementById("msg");if(!m.value)m.value="Je voudrais offrir : ";return}var q=e.target.closest("[data-qpick]");if(q)toForm(q.dataset.qpick,false)});
+  /* quiz */
+  var qz=document.getElementById("qz"),qres=document.getElementById("qres");
+  qz.addEventListener("change",function(){var a=(qz.querySelector('input[name="q1"]:checked')||{}).value,b=(qz.querySelector('input[name="q2"]:checked')||{}).value;if(!a||b===undefined)return;
+    var R=a==="dist"?["Suivi à distance","60 € par mois","Ton programme sur mesure dans l'appli, ajusté chaque semaine, et mes réponses par message. Tu peux ajouter une séance en présentiel de temps en temps."]:
+      a==="duo"?(b==="2"?["Carte 5 séances duo","315 €, soit 63 € la séance à deux","Idéal pour vous motiver à deux chaque semaine, à prix partagé."]:["Séance duo","70 €, soit 35 € par personne","Pour vous entraîner ensemble, à votre rythme."]):
+      b==="2"?["Carte 5 séances","200 €, soit 40 € la séance","Le bon choix pour une progression régulière. Entre les séances, ton programme t'attend dans l'appli."]:["Séance d'une heure","45 €","Une séance rien que pour toi, quand tu veux. Tu peux passer à la carte 5 séances quand tu prends le rythme."];
+    qres.innerHTML='<div class="k">Ma suggestion</div><h3>'+R[0]+'</h3><div class="pr">'+R[1]+'</div><p>'+R[2]+'</p><p style="margin:0 0 16px">On commence de toute façon par le bilan offert, pour ajuster ensemble.</p><button class="btn btn-dark" data-qpick="'+R[0].replace(/"/g,"&quot;")+'">Réserver mon bilan offert</button>';qres.classList.add("on")});
+  /* minuteur de repos */
+  var tt=document.getElementById("tt"),tgo=document.getElementById("tgo"),tint=null;
+  tgo.addEventListener("click",function(){if(tint){clearInterval(tint);tint=null;tt.textContent="0:45";tgo.textContent="Lancer le repos";return}var left=45;tgo.textContent="Arrêter";tint=setInterval(function(){left--;tt.textContent="0:"+String(left).padStart(2,"0");if(left<=0){clearInterval(tint);tint=null;tt.textContent="C'est reparti";tgo.textContent="Relancer le repos";try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(x){}}},1000)});
+  /* barre mobile */
+  var mbar=document.getElementById("mbar"),bil=document.getElementById("bilan"),inB=false;
+  if("IntersectionObserver" in window)new IntersectionObserver(function(en){inB=en[0].isIntersecting;upd()},{threshold:.15}).observe(bil);
+  function upd(){mbar.classList.toggle("on",scrollY>520&&!inB&&!box.classList.contains("sent"))}
+  addEventListener("scroll",upd,{passive:true});
   var f=document.getElementById("f"),out=document.getElementById("out"),go=document.getElementById("go"),box=document.getElementById("formBox");
   function fail(t){out.textContent=t;out.className="msg err"}
   f.addEventListener("submit",function(e){
@@ -384,7 +569,8 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
     var digits=contact.replace(/[^\d]/g,"");
     if(!(/@.+\./.test(contact)||digits.length>=9)){fail("Indique un numéro de téléphone ou un e-mail valide.");f.contact.focus();return}
     if(!document.getElementById("rgpd").checked){fail("Coche la case pour accepter que je te recontacte.");return}
-    var message=[obj.length?"Objectif : "+obj.join(", "):"",fmt?"Format : "+fmt+(fmt==="En duo"&&duo?" avec "+duo:""):"",msg].filter(Boolean).join(" · ");
+    var gift=document.getElementById("gift").checked;
+    var message=[gift?"🎁 Carte cadeau":"",window.__pick?"Formule : "+window.__pick:"",obj.length?"Objectif : "+obj.join(", "):"",fmt?"Format : "+fmt+(fmt==="En duo"&&duo?" avec "+duo:""):"",msg].filter(Boolean).join(" · ");
     var C=window.MSTUDIO||{};
     if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY){fail("L'envoi n'a pas marché. Écris-moi sur Instagram : @mstudio_coaching.");return}
     go.disabled=true;go.textContent="Envoi…";
