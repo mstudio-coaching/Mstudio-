@@ -19,19 +19,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 
 </head>
 <body data-page="bilan.html">
+<div class="annc" id="annc" hidden></div>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="M'Studio Coaching, accueil"><span class="mono" aria-hidden="true">M<i>'</i></span><span><b>M'Studio Coaching</b><span class="sub">Coach sportive</span></span></a>
     <nav aria-label="Navigation principale">
-      <a class="l" href="index.html">Accueil</a><a class="l" href="coaching.html">Coaching</a><a class="l" href="pour-qui.html">Pour qui</a><a class="l" href="appli.html">L'appli</a><a class="l" href="tarifs.html">Tarifs</a><a class="l" href="programmes.html">Programmes</a><a class="l" href="a-propos.html">À propos</a><a class="l" href="conseils.html">Conseils</a><a class="l" href="faq.html">FAQ</a>
+      <a class="l" href="index.html">Accueil</a><a class="l" href="coaching.html">Coaching</a><a class="l" href="pour-qui.html">Pour qui</a><a class="l" href="appli.html">L'appli</a><a class="l" href="tarifs.html">Tarifs</a><a class="l" href="programmes.html">Programmes</a><a class="l" href="offrir.html">Offrir</a><a class="l" href="entreprises.html">Entreprises</a><a class="l" href="outils.html">Outils</a><a class="l" href="conseils.html">Conseils</a><a class="l" href="a-propos.html">À propos</a><a class="l" href="faq.html">FAQ</a>
       <a class="btn btn-dark" href="bilan.html" aria-current="page">Bilan offert</a>
     </nav>
   </div>
-  <nav class="tabs" aria-label="Onglets"><a href="index.html">Accueil</a><a href="coaching.html">Coaching</a><a href="pour-qui.html">Pour qui</a><a href="appli.html">L'appli</a><a href="tarifs.html">Tarifs</a><a href="programmes.html">Programmes</a><a href="a-propos.html">À propos</a><a href="conseils.html">Conseils</a><a href="faq.html">FAQ</a></nav>
+  <nav class="tabs" aria-label="Onglets"><a href="index.html">Accueil</a><a href="coaching.html">Coaching</a><a href="pour-qui.html">Pour qui</a><a href="appli.html">L'appli</a><a href="tarifs.html">Tarifs</a><a href="programmes.html">Programmes</a><a href="offrir.html">Offrir</a><a href="entreprises.html">Entreprises</a><a href="outils.html">Outils</a><a href="conseils.html">Conseils</a><a href="a-propos.html">À propos</a><a href="faq.html">FAQ</a></nav>
 </header>
 <main>
 <section class="bilan" id="bilan" aria-labelledby="bilan-t">
@@ -69,7 +70,7 @@
         <div class="f" id="duoF" hidden><label for="duo">Avec qui ?</label><input id="duo" name="duo" placeholder="Prénom de ton ou ta partenaire"></div>
         <div class="f"><label for="msg">Un mot sur toi (facultatif)</label><textarea id="msg" name="msg" placeholder="Tes disponibilités, une douleur à signaler, ce qui te motive…"></textarea></div>
         <div class="f"><label for="src">Comment tu m'as connue ?</label><select id="src" name="src"><option value="">Choisis</option><option value="Instagram">Instagram</option><option value="Bouche-à-oreille">Une amie, un proche</option><option value="Bouche-à-oreille|élève">Une de mes élèves</option><option value="Site internet">Google, internet</option><option value="Autre">Autre</option></select></div>
-        <label class="gift-ok"><input type="checkbox" id="gift" name="gift"><span>C'est pour offrir une carte cadeau</span></label>
+        <div class="f" id="refF" hidden><label for="ref">Son prénom</label><input id="ref" name="ref" placeholder="Prénom de l'élève qui t'a parlé de moi"></div><p class="ok" style="margin:0">Pour offrir une carte cadeau, c'est <a href="offrir.html" style="color:var(--lin)">par ici</a>.</p>
         <label class="ok"><input type="checkbox" id="rgpd" required><span>J'accepte que mes informations servent uniquement à me recontacter pour ce bilan.</span></label>
         <button class="btn" type="submit" id="go">Envoyer ma demande</button>
         <div class="msg" id="out" role="status" aria-live="polite"></div>
@@ -90,6 +91,7 @@
       <p style="margin-top:16px">Déjà élève ? <a href="https://mstudio-coaching.github.io/Mstudio-/">Ouvrir mon appli</a></p>
       <p style="margin-top:6px">Téléphone : <a href="tel:+33672196822">06 72 19 68 22</a> · <a href="https://wa.me/33672196822" target="_blank" rel="noopener">WhatsApp</a></p>
       <p style="margin-top:6px">Instagram : <a href="https://www.instagram.com/mstudio_coaching/" target="_blank" rel="noopener">@mstudio_coaching</a></p>
+      <p style="margin-top:6px"><a href="conditions.html">Conditions</a> · <a href="entreprises.html">Entreprises & CE</a> · <a href="offrir.html">Carte cadeau</a></p>
     </div>
     <details>
       <summary>Mentions légales</summary>
@@ -101,6 +103,6 @@
   </div>
 </footer>
 <script src="https://mstudio-coaching.github.io/Mstudio-/config.js"></script>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
