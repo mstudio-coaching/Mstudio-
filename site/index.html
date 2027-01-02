@@ -246,6 +246,32 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
 }
 .gift-ok{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--lin)}
 .gift-ok input{margin-top:3px;accent-color:var(--nude);width:18px;height:18px;flex:none}
+
+.pledge{background:var(--espresso);color:var(--sable)}
+.pledge h2{color:var(--lin)}
+.pl{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.pl h3{color:var(--lin);font-size:22px;margin-bottom:10px}
+.pl p{color:var(--sable);font-size:15px}
+.pl div{border-top:1.5px solid var(--nude);padding-top:18px}
+@media (max-width:960px){.pl{grid-template-columns:1fr 1fr}}@media (max-width:560px){.pl{grid-template-columns:1fr}}
+.tl{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.tl li{padding:26px 24px 0 0;position:relative;border-top:1.5px solid var(--espresso)}
+.tl li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--taupe)}
+.tl b{display:block;font:400 24px/1.2 var(--serif);color:var(--espresso);margin-bottom:8px}
+@media (max-width:760px){.tl{grid-template-columns:1fr;border-left:1.5px solid var(--espresso);margin-left:6px}.tl li{border-top:0;padding:0 0 26px 24px}.tl li::before{left:-7px;top:6px}}
+.duo2{background:var(--sable)}
+.d2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.d2 h2{font-size:clamp(30px,4vw,44px)}
+@media (max-width:760px){.d2{grid-template-columns:1fr}}
+.incl{margin-top:28px;max-width:760px}
+.incl b{font:400 20px var(--serif);color:var(--espresso)}
+.incl ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.incl li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;background:#fff8}
+.f select{width:100%;background:transparent;border:0;border-bottom:1.5px solid rgba(234,219,211,.35);color:var(--lin);font:400 18px/1.4 var(--sans);padding:10px 0;border-radius:0;-webkit-appearance:none;appearance:none}
+.f select option{color:#2B221E}
+.tips .tp{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px)}
+.tips h3{font-size:22px;margin-bottom:10px}
+@media (max-width:860px){.tips .tp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -256,6 +282,7 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
       <a class="l" href="#formats">Formats</a>
       <a class="l" href="#tarifs">Tarifs</a>
       <a class="l" href="#questions">Questions</a>
+      <a class="l" href="../">Espace élève</a>
       <a class="btn btn-dark" href="#bilan">Bilan offert</a>
     </nav>
   </div>
@@ -284,6 +311,18 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
       <li><b>Tu veux perdre du poids durablement</b><span>Un entraînement régulier et des repères simples au quotidien, sans régime extrême.</span></li>
       <li><b>Tu prépares un objectif</b><span>Une course, l'hyrox, un événement : un plan précis, semaine après semaine.</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="pledge" aria-labelledby="pl-t">
+  <div class="wrap">
+    <h2 id="pl-t">Ce qui change tout</h2>
+    <div class="pl">
+      <div><h3>Du vrai sur-mesure</h3><p>Ton programme part de ton niveau, de ton matériel, de ton emploi du temps et de tes envies. Pas de programme copié-collé.</p></div>
+      <div><h3>Un suivi en temps réel</h3><p>Je vois tes séances au fur et à mesure et j'ajuste sans attendre la fin du mois.</p></div>
+      <div><h3>La technique avant la charge</h3><p>On apprend les bons gestes d'abord. La progression vient ensuite, et elle dure.</p></div>
+      <div><h3>Aucun engagement</h3><p>Pas d'abonnement, pas de prélèvement. Tu restes parce que ça te fait du bien.</p></div>
+    </div>
   </div>
 </section>
 
@@ -321,6 +360,7 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
           <li>Chaque exercice adapté au niveau de chacun</li>
           <li>Des exercices en binôme pour se motiver</li>
           <li>Le prix partagé : 35 € par personne</li>
+          <li style="list-style:none;padding:0"><button class="pick" id="share2" style="margin:0;padding:0">Envoyer le site à ton binôme</button></li>
         </ul>
       </div>
       <div class="fmt">
@@ -347,28 +387,16 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
   </div>
 </section>
 
-<section aria-labelledby="week-t">
-  <div class="wrap">
-    <h2 id="week-t">À quoi ressemble une semaine</h2>
-    <p style="margin-top:16px">Un exemple de programme de renforcement sur 3 séances. Le tien sera construit selon ton niveau, ton matériel et ton objectif.</p>
-    <div class="week">
-      <div class="day"><h3>Lundi</h3><p class="focus">Bas du corps</p><ol><li>Squat<em>4 × 8</em></li><li>Fentes bulgares<em>3 × 10</em></li><li>Hip thrust<em>4 × 10</em></li><li>Gainage<em>3 × 40 s</em></li></ol></div>
-      <div class="day"><h3>Mercredi</h3><p class="focus">Haut du corps</p><ol><li>Développé haltères<em>4 × 10</em></li><li>Rowing<em>4 × 10</em></li><li>Élévations latérales<em>3 × 15</em></li><li>Pompes<em>3 × max</em></li></ol></div>
-      <div class="day"><h3>Samedi</h3><p class="focus">Corps entier et cardio</p><ol><li>Soulevé de terre roumain<em>4 × 8</em></li><li>Kettlebell swing<em>4 × 15</em></li><li>Burpees<em>4 × 10</em></li><li>Mobilité<em>10 min</em></li></ol></div>
-    </div>
-    <p class="week-note">Chaque séance indique aussi les charges, le tempo et les temps de repos, et évolue au fil des semaines.</p>
-  </div>
-</section>
-
 <section aria-labelledby="app-t">
   <div class="wrap app">
     <div>
-      <h2 id="app-t">Ton coaching dans la poche</h2>
-      <p style="margin-top:20px">Chaque élève a accès gratuitement à son appli de suivi, sur téléphone. Tout y est, pour que tu n'aies jamais à te demander quoi faire.</p>
+      <h2 id="app-t">Ton appli, et moi qui te suis en temps réel</h2>
+      <p style="margin-top:20px">Que tu t'entraînes en présentiel ou à distance, tu as ton appli de suivi, gratuite, sur ton téléphone. Tu y retrouves ton programme, construit pour toi, et tu y suis tout : tes séances, tes charges, ton ressenti, tes mesures, tes progrès.</p>
+      <p>De mon côté, je vois en temps réel ce que tu fais. Je sais quand une séance a été dure, quand un exercice coince, quand tu progresses plus vite que prévu. Je peux donc ajuster ton programme au bon moment et t'accompagner au plus près. C'est du vrai sur-mesure.</p>
       <dl>
-        <div><dt>Des séances guidées</dt><dd>L'exercice, les séries, le minuteur de repos et les consignes de ta coach, pas à pas.</dd></div>
-        <div><dt>Tes progrès visibles</dt><dd>Records, mesures, photos avant / après : tu vois le chemin parcouru.</dd></div>
-        <div><dt>Ta coach à portée de message</dt><dd>Une douleur, un exercice pas clair, une séance à adapter : tu m'écris directement.</dd></div>
+        <div><dt>Ton programme, toujours à jour</dt><dd>Tes séances guidées pas à pas : exercices, séries, charges, minuteur de repos et mes consignes.</dd></div>
+        <div><dt>Tout ton suivi au même endroit</dt><dd>Records, mesures, photos avant / après, régularité : tu vois le chemin parcouru.</dd></div>
+        <div><dt>Ta coach à portée de message</dt><dd>Une douleur, un exercice pas clair, une séance à adapter : tu m'écris directement dans l'appli.</dd></div>
       </dl>
     </div>
     <div class="phone" aria-hidden="true">
@@ -377,10 +405,29 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
         <div class="s-h">Bonjour Camille</div>
         <div class="s-card"><b>Séance A · Bas du corps</b><small>45 min · 6 exercices</small><div class="s-bar"><i></i></div></div>
         <div class="s-card"><b>Nouveau record</b><small>Hip thrust · 70 kg × 10</small></div>
-        <div class="s-card"><b>Message de ta coach</b><small>Bravo pour cette semaine, on monte de 2,5 kg.</small></div>
+        <div class="s-card"><b>Message de ta coach</b><small>J'ai vu ta séance : bravo, on monte de 2,5 kg la prochaine fois.</small></div>
         <div class="s-go">Commencer ma séance</div>
       </div>
     </div>
+  </div>
+</section>
+
+<section aria-labelledby="exp-t">
+  <div class="wrap">
+    <h2 id="exp-t">Ce que tu peux attendre</h2>
+    <ol class="tl">
+      <li><b>Après 4 semaines</b><p>Les gestes deviennent naturels, tu as plus d'énergie et l'entraînement commence à devenir une habitude.</p></li>
+      <li><b>Après 8 semaines</b><p>Tes charges augmentent, ta posture s'améliore et les premiers changements se voient.</p></li>
+      <li><b>Après 12 semaines</b><p>Des progrès mesurables : force, mesures, endurance. Et une routine qui tient toute seule.</p></li>
+    </ol>
+    <p class="week-note">Tout dépend de ton point de départ et de ta régularité : on fait le point ensemble à chaque étape.</p>
+  </div>
+</section>
+
+<section class="duo2" aria-labelledby="sante-t">
+  <div class="wrap d2">
+    <div><h2 id="sante-t">Ta santé d'abord</h2><p style="margin-top:16px">Avant de commencer, tu remplis un questionnaire santé : douleurs, antécédents, traitements. Chaque programme en tient compte et s'adapte si quelque chose coince. Au moindre doute médical, je te demande l'avis de ton médecin avant d'aller plus loin.</p></div>
+    <div><h2 id="food-t">Et l'alimentation ?</h2><p style="margin-top:16px">Pas de régime miracle. Dans ton appli, tu trouves des repères simples adaptés à ton objectif : assiettes équilibrées, idées de menus, liste de courses. Pour une pathologie ou un suivi médical, je t'oriente vers un professionnel de santé.</p></div>
   </div>
 </section>
 
@@ -414,6 +461,7 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
       <div class="row"><div><span class="n">Carte 5 séances duo</span><span class="d">Soit 63 € la séance à deux au lieu de 70 €</span></div><span class="dots"></span><span class="p">315 €</span><button class="pick" data-pick="Carte 5 séances duo">Choisir</button></div>
       <div class="row"><div><span class="n">Suivi à distance</span><span class="d">Programme sur mesure, ajustements chaque semaine, messages illimités</span></div><span class="dots"></span><span class="p">60 €<small>/mois</small></span><button class="pick" data-pick="Suivi à distance">Choisir</button></div>
     </div>
+    <div class="incl"><b>Inclus dans toutes les formules</b><ul><li>Le bilan de départ</li><li>Ton appli de suivi</li><li>Un programme fait pour toi</li><li>Les messages avec ta coach</li></ul></div>
     <p class="fine">Pas d'abonnement ni de prélèvement automatique : tu règles directement avec moi, par virement, espèces ou Lydia.</p>
     <div class="gift">
       <div class="gcard" aria-hidden="true"><small>Carte cadeau</small><b>M<i>'</i>Studio</b><small>Coaching</small></div>
@@ -464,8 +512,16 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
           <label><input type="radio" name="fmt" value="À distance"><span>À distance</span></label>
           <label><input type="radio" name="fmt" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label>
         </div></fieldset>
+        <fieldset class="f"><legend>Tes disponibilités</legend><div class="chips">
+          <label><input type="checkbox" name="dispo" value="le matin"><span>Matin</span></label>
+          <label><input type="checkbox" name="dispo" value="le midi"><span>Midi</span></label>
+          <label><input type="checkbox" name="dispo" value="l'après-midi"><span>Après-midi</span></label>
+          <label><input type="checkbox" name="dispo" value="le soir"><span>Soir</span></label>
+          <label><input type="checkbox" name="dispo" value="le week-end"><span>Week-end</span></label>
+        </div></fieldset>
         <div class="f" id="duoF" hidden><label for="duo">Avec qui ?</label><input id="duo" name="duo" placeholder="Prénom de ton ou ta partenaire"></div>
         <div class="f"><label for="msg">Un mot sur toi (facultatif)</label><textarea id="msg" name="msg" placeholder="Tes disponibilités, une douleur à signaler, ce qui te motive…"></textarea></div>
+        <div class="f"><label for="src">Comment tu m'as connue ?</label><select id="src" name="src"><option value="">Choisis</option><option value="Instagram">Instagram</option><option value="Bouche-à-oreille">Une amie, un proche</option><option value="Bouche-à-oreille|élève">Une de mes élèves</option><option value="Site internet">Google, internet</option><option value="Autre">Autre</option></select></div>
         <label class="gift-ok"><input type="checkbox" id="gift" name="gift"><span>C'est pour offrir une carte cadeau</span></label>
         <label class="ok"><input type="checkbox" id="rgpd" required><span>J'accepte que mes informations servent uniquement à me recontacter pour ce bilan.</span></label>
         <button class="btn" type="submit" id="go">Envoyer ma demande</button>
@@ -489,10 +545,23 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
       <details><summary>Où ont lieu les séances en présentiel ?</summary><p>Chez toi ou en extérieur, dans la région nantaise. On en parle pendant le bilan pour trouver ce qui te convient.</p></details>
       <details><summary>Comment se passe le suivi à distance ?</summary><p>Tu reçois ton programme dans ton appli, avec des séances guidées. Je regarde tes séances et ton ressenti, j'ajuste chaque semaine, et tu peux m'écrire dès que tu as une question.</p></details>
       <details><summary>Comment se passe une séance duo ?</summary><p>On s'entraîne à deux sur le même créneau, en couple ou entre copines. J'adapte chaque exercice au niveau de chacun, et certains se font en binôme. On se motive, et le prix est partagé.</p></details>
+      <details><summary>Tu coaches aussi les hommes ?</summary><p>Oui, j'accompagne les hommes comme les femmes, du débutant au sportif confirmé.</p></details>
+      <details><summary>Je peux arrêter quand je veux ?</summary><p>Oui. Il n'y a ni abonnement ni engagement, et les séances d'une carte s'utilisent à ton rythme.</p></details>
       <details><summary>Et si je dois annuler une séance ?</summary><p>Préviens-moi au moins 24 h avant et on la reporte, sans frais.</p></details>
     </div>
   </div>
 </section>
+<section class="tips" aria-labelledby="tips-t">
+  <div class="wrap">
+    <h2 id="tips-t">Trois conseils pour bien démarrer</h2>
+    <div class="tp">
+      <article><h3>Commence plus doucement que tu ne le penses</h3><p>Deux séances bien faites valent mieux que cinq bâclées. La régularité sur trois mois bat l'intensité sur trois semaines.</p></article>
+      <article><h3>Dors et mange avant de t'entraîner plus</h3><p>Le sommeil et l'alimentation font une grande partie du travail. S'entraîner en manque de sommeil ou le ventre vide, c'est progresser moins vite.</p></article>
+      <article><h3>Note tes séances</h3><p>Charges, répétitions, ressenti : ce qui se mesure s'améliore. C'est aussi ce qui te motive les jours sans.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="zone" aria-labelledby="zone-t">
   <div class="wrap">
     <h2 id="zone-t">Où je me déplace</h2>
@@ -514,7 +583,8 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
   <div class="wrap">
     <div>
       <a class="logo" href="#"><span class="mono" aria-hidden="true">M<i>'</i></span><span><b>M'Studio Coaching</b><span class="sub">Région nantaise</span></span></a>
-      <p style="margin-top:16px">Instagram : <a href="https://www.instagram.com/mstudio_coaching/" target="_blank" rel="noopener">@mstudio_coaching</a></p>
+      <p style="margin-top:16px">Déjà élève ? <a href="../">Ouvrir mon appli</a></p>
+      <p style="margin-top:6px">Instagram : <a href="https://www.instagram.com/mstudio_coaching/" target="_blank" rel="noopener">@mstudio_coaching</a></p>
     </div>
     <details>
       <summary>Mentions légales</summary>
@@ -537,6 +607,8 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
   addEventListener("scroll",function(){top.classList.toggle("sc",scrollY>8)},{passive:true});
 
 
+
+  var sh=document.getElementById("share2");if(sh)sh.addEventListener("click",function(){var d={title:"M'Studio Coaching",text:"On s'entraîne à deux ? Séance duo avec une coach sportive, 35 € chacun :",url:location.href.split("#")[0]};if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(d.text+" "+d.url).then(function(){sh.textContent="Lien copié, envoie-le"})});
   /* formule choisie -> formulaire */
   var FMT={"Séance d'une heure":"Présentiel","Carte 5 séances":"Présentiel","Séance duo":"En duo","Carte 5 séances duo":"En duo","Suivi à distance":"À distance"};
   function toForm(off,isGift){window.__pick=off||"";if(off&&FMT[off]){var r=f0.querySelector('input[name="fmt"][value="'+FMT[off]+'"]');if(r){r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}))}}
@@ -570,12 +642,14 @@ footer details p{padding:12px 0 0;color:var(--mute);font-size:14px}
     if(!(/@.+\./.test(contact)||digits.length>=9)){fail("Indique un numéro de téléphone ou un e-mail valide.");f.contact.focus();return}
     if(!document.getElementById("rgpd").checked){fail("Coche la case pour accepter que je te recontacte.");return}
     var gift=document.getElementById("gift").checked;
-    var message=[gift?"🎁 Carte cadeau":"",window.__pick?"Formule : "+window.__pick:"",obj.length?"Objectif : "+obj.join(", "):"",fmt?"Format : "+fmt+(fmt==="En duo"&&duo?" avec "+duo:""):"",msg].filter(Boolean).join(" · ");
+    var dispo=[].slice.call(f.querySelectorAll('input[name="dispo"]:checked')).map(function(x){return x.value});
+    var src=(f.src.value||"").split("|");
+    var message=[gift?"🎁 Carte cadeau":"",window.__pick?"Formule : "+window.__pick:"",obj.length?"Objectif : "+obj.join(", "):"",fmt?"Format : "+fmt+(fmt==="En duo"&&duo?" avec "+duo:""):"",dispo.length?"Dispo : "+dispo.join(", "):"",src[1]?"Recommandation d'une élève":"",msg,"(via le site)"].filter(Boolean).join(" · ");
     var C=window.MSTUDIO||{};
     if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY){fail("L'envoi n'a pas marché. Écris-moi sur Instagram : @mstudio_coaching.");return}
     go.disabled=true;go.textContent="Envoi…";
     fetch(C.SUPABASE_URL+"/rest/v1/leads",{method:"POST",headers:{"apikey":C.SUPABASE_ANON_KEY,"Authorization":"Bearer "+C.SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
-      body:JSON.stringify({nom:nom,contact:contact,message:message,parrain_nom:"Site internet",statut:"nouveau"})})
+      body:JSON.stringify({nom:nom,contact:contact,message:message,parrain_nom:src[0]||"Site internet",statut:"nouveau"})})
     .then(function(r){if(!r.ok)throw new Error(r.status);
       if(C.NTFY_TOPIC){try{fetch("https://ntfy.sh/"+C.NTFY_TOPIC,{method:"POST",headers:{"Title":"Nouvelle demande de bilan (site)","Tags":"sparkles"},body:nom+" · "+contact+(message?"\n"+message:"")}).catch(function(){})}catch(x){}}
       box.classList.add("sent");document.getElementById("done").focus()})
